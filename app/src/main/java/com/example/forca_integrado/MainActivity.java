@@ -1,9 +1,7 @@
 package com.example.forca_integrado;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
-import android.service.autofill.OnClickAction;
 import android.view.View;
 import android.widget.Button;
 
@@ -13,10 +11,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class MainActivity extends AppCompatActivity implements View.OnClickListener {
-    private Button b, b1;
+public class MainActivity extends AppCompatActivity implements View.OnClickListener{
 
-    @SuppressLint("MissingInflatedId")
+    private Button b;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -29,19 +27,11 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         });
         b = findViewById(R.id.button);
         b.setOnClickListener(this);
-
-        b1 = findViewById(R.id.button2);
-        b1.setOnClickListener(this);
     }
 
     @Override
     public void onClick(View v) {
-        if(v == b){
-            startActivity(new Intent(this, Telajogo.class));
-        }
-        if(v == b1){
-            startActivity(new Intent(this, Activity_telacadastro.class));
+        startActivity(new Intent(this, Telajogo.class));
 
-        }
     }
 }
